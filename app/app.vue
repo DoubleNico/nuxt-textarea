@@ -3,78 +3,77 @@
     <div v-if="!isLoading && editor" class="tiptap-editor">
       <EditorContent :editor="editor" />
 
-      <BubbleMenu :editor="editor" :tippy-options="{ duration: 100 }">
+      <BubbleMenu
+        :editor="editor"
+        :tippy-options="{ duration: 100, maxWidth: 'none', placement: 'top' }"
+      >
         <div class="bubble-menu">
           <button
             :class="{ 'is-active': editor.isActive('bold') }"
             title="Bold"
             @click="editor.chain().focus().toggleBold().run()"
           >
-            <Icon name="mdi:format-bold" />
+            <Icon name="mdi:format-bold" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('italic') }"
             title="Italic"
             @click="editor.chain().focus().toggleItalic().run()"
           >
-            <Icon name="mdi:format-italic" />
+            <Icon name="mdi:format-italic" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('underline') }"
             title="Underline"
             @click="editor.chain().focus().toggleUnderline().run()"
           >
-            <Icon name="mdi:format-underline" />
+            <Icon name="mdi:format-underline" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('strike') }"
             title="Strikethrough"
             @click="editor.chain().focus().toggleStrike().run()"
           >
-            <Icon name="mdi:format-strikethrough" />
+            <Icon name="mdi:format-strikethrough" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('code') }"
             title="Code"
             @click="editor.chain().focus().toggleCode().run()"
           >
-            <Icon name="mdi:code-tags" />
+            <Icon name="mdi:code-tags" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('link') }"
             title="Add Link"
             @click="setLink"
           >
-            <Icon name="mdi:link-variant" />
+            <Icon name="mdi:link-variant" class="w-5 h-5" />
           </button>
           <button
             v-if="editor.isActive('link')"
             title="Remove Link"
             @click="unsetLink"
           >
-            <Icon name="mdi:link-variant-off" />
+            <Icon name="mdi:link-variant-off" class="w-5 h-5" />
           </button>
           <button title="Insert Image" @click="addImage">
-            <Icon name="mdi:image" />
+            <Icon name="mdi:image" class="w-5 h-5" />
           </button>
           <span class="w-px h-6 bg-gray-600 mx-1" />
           <button
-            :class="{
-              'is-active': editor.isActive('heading', { level: 2 }),
-            }"
+            :class="{ 'is-active': editor.isActive('heading', { level: 2 }) }"
             title="Heading 2"
             @click="editor.chain().focus().toggleHeading({ level: 2 }).run()"
           >
-            <Icon name="mdi:format-header-2" />
+            <Icon name="mdi:format-header-2" class="w-5 h-5" />
           </button>
           <button
-            :class="{
-              'is-active': editor.isActive('heading', { level: 3 }),
-            }"
+            :class="{ 'is-active': editor.isActive('heading', { level: 3 }) }"
             title="Heading 3"
             @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
           >
-            <Icon name="mdi:format-header-3" />
+            <Icon name="mdi:format-header-3" class="w-5 h-5" />
           </button>
           <span class="w-px h-6 bg-gray-600 mx-1" />
           <button
@@ -82,57 +81,28 @@
             title="Bullet List"
             @click="editor.chain().focus().toggleBulletList().run()"
           >
-            <Icon name="mdi:format-list-bulleted" />
+            <Icon name="mdi:format-list-bulleted" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('orderedList') }"
             title="Ordered List"
             @click="editor.chain().focus().toggleOrderedList().run()"
           >
-            <Icon name="mdi:format-list-numbered" />
+            <Icon name="mdi:format-list-numbered" class="w-5 h-5" />
           </button>
           <button
             :class="{ 'is-active': editor.isActive('taskList') }"
             title="Task List"
             @click="editor.chain().focus().toggleTaskList().run()"
           >
-            <Icon name="mdi:format-list-checks" />
-          </button>
-          <span class="w-px h-6 bg-gray-600 mx-1" />
-          <button
-            :class="{ 'is-active': editor.isActive({ textAlign: 'left' }) }"
-            title="Align Left"
-            @click="editor.chain().focus().setTextAlign('left').run()"
-          >
-            <Icon name="mdi:format-align-left" />
-          </button>
-          <button
-            :class="{ 'is-active': editor.isActive({ textAlign: 'center' }) }"
-            title="Align Center"
-            @click="editor.chain().focus().setTextAlign('center').run()"
-          >
-            <Icon name="mdi:format-align-center" />
-          </button>
-          <button
-            :class="{ 'is-active': editor.isActive({ textAlign: 'right' }) }"
-            title="Align Right"
-            @click="editor.chain().focus().setTextAlign('right').run()"
-          >
-            <Icon name="mdi:format-align-right" />
-          </button>
-          <button
-            :class="{ 'is-active': editor.isActive({ textAlign: 'justify' }) }"
-            title="Justify"
-            @click="editor.chain().focus().setTextAlign('justify').run()"
-          >
-            <Icon name="mdi:format-align-justify" />
+            <Icon name="mdi:format-list-checks" class="w-5 h-5" />
           </button>
         </div>
       </BubbleMenu>
 
       <div v-if="editor.isActive('table')" class="table-controls">
         <div
-          class="flex items-center gap-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-2"
+          class="flex items-center gap-0.5 sm:gap-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-1.5 sm:p-2 overflow-x-auto"
         >
           <button
             title="Add Column Before"
@@ -261,6 +231,15 @@ const isValidUrl = (url: string): boolean => {
   }
 };
 
+const isValidImageUrl = (url: string): boolean => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 const sanitizeHTML = (html: string): string => {
   return DOMPurify.sanitize(html, {
     ALLOWED_TAGS: [
@@ -306,8 +285,7 @@ const sanitizeHTML = (html: string): string => {
       "data-type",
       "data-checked",
     ],
-    ALLOWED_URI_REGEXP:
-      /^(?:(?:(?:f|ht)tps?):\/\/)(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,}))\.?)(?::\d{2,5})?(?:[/?#]\S*)?$/i,
+    ALLOWED_URI_REGEXP: /^https:\/\//,
   });
 };
 
@@ -397,11 +375,11 @@ const unsetLink = () => {
 const addImage = () => {
   if (!editor.value) return;
 
-  const url = window.prompt("Enter image URL:");
+  const url = window.prompt("Enter image URL (HTTPS only):");
 
   if (url) {
-    if (!isValidUrl(url)) {
-      alert("Invalid URL. Only http:// and https:// URLs are allowed.");
+    if (!isValidImageUrl(url)) {
+      alert("Invalid URL. Only secure HTTPS image URLs are allowed.");
       return;
     }
 
@@ -442,7 +420,7 @@ const editor = useEditor({
     }),
     Image.configure({
       inline: true,
-      allowBase64: true,
+      allowBase64: false,
       HTMLAttributes: {
         class: "rounded-lg max-w-full h-auto",
       },

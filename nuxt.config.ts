@@ -12,7 +12,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       charset: "utf-8",
-      viewport: "width=device-width, initial-scale=1",
+      viewport:
+        "width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes",
       title: "Nuxt Textarea",
       meta: [
         {
@@ -21,11 +22,6 @@ export default defineNuxtConfig({
             "A powerful markdown editor built with Nuxt, Tiptap, and Tailwind CSS. Create, edit, and share beautiful documents with ease.",
         },
         { name: "format-detection", content: "telephone=no" },
-        {
-          "http-equiv": "Content-Security-Policy",
-          content:
-            "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
-        },
       ],
       link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
     },
@@ -48,6 +44,8 @@ export default defineNuxtConfig({
           "X-XSS-Protection": "1; mode=block",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+          "Content-Security-Policy":
+            "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://api.iconify.design; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://api.iconify.design; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
         },
       },
     },

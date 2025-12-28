@@ -171,6 +171,22 @@ export default Extension.create({
                   .run();
               },
             },
+            {
+              title: "Image",
+              description: "Insert an image",
+              icon: "mdi:image",
+              command: ({ editor, range }) => {
+                const url = window.prompt("Enter image URL");
+                if (url) {
+                  editor
+                    .chain()
+                    .focus()
+                    .deleteRange(range)
+                    .setImage({ src: url })
+                    .run();
+                }
+              },
+            },
           ];
 
           return commands.filter((item) =>

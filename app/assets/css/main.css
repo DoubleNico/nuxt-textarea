@@ -6,7 +6,7 @@
 }
 
 .tiptap-editor .ProseMirror {
-  @apply outline-none p-8 max-w-4xl mx-auto min-h-screen;
+  @apply outline-none px-4 py-6 sm:px-6 md:px-8 max-w-4xl mx-auto min-h-screen;
 }
 
 .tiptap-editor .ProseMirror > * + * {
@@ -14,15 +14,15 @@
 }
 
 .tiptap-editor .ProseMirror h1 {
-  @apply text-4xl font-bold mt-8 mb-4;
+  @apply text-2xl sm:text-3xl md:text-4xl font-bold mt-6 sm:mt-8 mb-3 sm:mb-4;
 }
 
 .tiptap-editor .ProseMirror h2 {
-  @apply text-3xl font-bold mt-6 mb-3;
+  @apply text-xl sm:text-2xl md:text-3xl font-bold mt-5 sm:mt-6 mb-2 sm:mb-3;
 }
 
 .tiptap-editor .ProseMirror h3 {
-  @apply text-2xl font-bold mt-5 mb-2;
+  @apply text-lg sm:text-xl md:text-2xl font-bold mt-4 sm:mt-5 mb-2;
 }
 
 .tiptap-editor .ProseMirror h4 {
@@ -63,7 +63,7 @@
 }
 
 .tiptap-editor .ProseMirror pre {
-  @apply bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto my-4 font-mono text-sm leading-relaxed;
+  @apply bg-gray-950 text-gray-100 p-3 sm:p-4 rounded-lg overflow-x-auto my-3 sm:my-4 font-mono text-xs sm:text-sm leading-relaxed;
 }
 
 .tiptap-editor .ProseMirror pre code {
@@ -129,8 +129,15 @@
 
 .tiptap-editor .ProseMirror table td,
 .tiptap-editor .ProseMirror table th {
-  @apply border-2 border-gray-300 dark:border-gray-600 px-4 py-3 text-left relative;
-  min-width: 100px;
+  @apply border-2 border-gray-300 dark:border-gray-600 px-2 py-2 sm:px-4 sm:py-3 text-left relative;
+  min-width: 80px;
+}
+
+@media (min-width: 640px) {
+  .tiptap-editor .ProseMirror table td,
+  .tiptap-editor .ProseMirror table th {
+    min-width: 100px;
+  }
 }
 
 .tiptap-editor .ProseMirror table th {
@@ -142,15 +149,13 @@
 }
 
 .bubble-menu {
-  @apply flex items-center gap-1 bg-gray-900 text-white rounded-lg shadow-xl border border-gray-700 p-1.5;
+  @apply flex items-center gap-0.5 sm:gap-1 bg-gray-900 text-white rounded-lg shadow-xl border border-gray-700 p-2 sm:p-1.5 max-w-[90vw] overflow-x-auto;
+  min-height: 44px;
 }
 
 .bubble-menu button {
-  @apply px-3 py-2 rounded-md hover:bg-gray-700 transition-all duration-150 text-sm font-medium flex items-center justify-center min-w-9;
-}
-
-.bubble-menu button svg {
-  @apply w-5 h-5;
+  @apply px-2.5 sm:px-3 py-2 sm:py-2 rounded-md hover:bg-gray-700 transition-all duration-150 text-sm font-medium flex items-center justify-center min-w-10 sm:min-w-9 shrink-0;
+  min-height: 36px;
 }
 
 .bubble-menu button.is-active {
@@ -162,15 +167,15 @@
 }
 
 .slash-command-menu {
-  @apply bg-white dark:bg-gray-800 text-black dark:text-white rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-80 overflow-y-auto max-w-80;
+  @apply bg-white dark:bg-gray-800 text-black dark:text-white rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-60 sm:max-h-80 overflow-y-auto max-w-[90vw] sm:max-w-80;
 }
 
 .slash-command-item {
-  @apply px-4 py-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-3 transition-colors duration-150 w-full;
+  @apply px-3 sm:px-4 py-2 sm:py-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2 sm:gap-3 transition-colors duration-150 w-full text-sm sm:text-base;
 }
 
 .slash-command-item svg {
-  @apply w-5 h-5 text-gray-600 dark:text-gray-400;
+  @apply w-4 h-4 sm:w-5 sm:h-5 text-gray-600 dark:text-gray-400 flex-shrink-0;
 }
 
 .slash-command-item.is-selected {
@@ -186,11 +191,11 @@
 }
 
 .emoji-picker {
-  @apply bg-white dark:bg-gray-800 text-black dark:text-white rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-2 max-h-64 overflow-y-auto;
+  @apply bg-white dark:bg-gray-800 text-black dark:text-white rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-2 max-h-48 sm:max-h-64 overflow-y-auto max-w-[90vw] sm:max-w-xs;
 }
 
 .emoji-item {
-  @apply inline-block px-2 py-1 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded;
+  @apply inline-block px-1.5 sm:px-2 py-1 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-sm sm:text-base;
 }
 
 .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
@@ -243,15 +248,15 @@
 }
 
 .table-controls {
-  @apply fixed top-4 left-1/2 transform -translate-x-1/2 z-50;
+  @apply fixed top-2 sm:top-4 left-1/2 transform -translate-x-1/2 z-50 max-w-[95vw];
 }
 
 .table-control-btn {
-  @apply px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-sm font-medium flex items-center justify-center min-w-[36px];
+  @apply px-2 sm:px-3 py-1.5 sm:py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-sm font-medium flex items-center justify-center min-w-[32px] sm:min-w-[36px];
 }
 
 .table-control-btn svg {
-  @apply w-5 h-5;
+  @apply w-4 h-4 sm:w-5 sm:h-5;
 }
 
 .table-control-btn:disabled {
@@ -264,8 +269,15 @@
 
 .tiptap-editor .ProseMirror .tiptap-table-cell,
 .tiptap-editor .ProseMirror .tiptap-table-header {
-  @apply border-2 border-gray-300 dark:border-gray-600 px-4 py-3 text-left relative;
-  min-width: 100px;
+  @apply border-2 border-gray-300 dark:border-gray-600 px-2 py-2 sm:px-4 sm:py-3 text-left relative text-sm sm:text-base;
+  min-width: 80px;
+}
+
+@media (min-width: 640px) {
+  .tiptap-editor .ProseMirror .tiptap-table-cell,
+  .tiptap-editor .ProseMirror .tiptap-table-header {
+    min-width: 100px;
+  }
 }
 
 .tiptap-editor .ProseMirror .tiptap-table-header {
@@ -325,5 +337,46 @@
     font-weight: 700;
     cursor: grab;
     border-radius: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .bubble-menu {
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+
+  .bubble-menu button {
+    min-width: 40px;
+    padding: 0.5rem;
+  }
+
+  .bubble-menu button,
+  .table-control-btn,
+  .slash-command-item,
+  .emoji-item {
+    @apply active:scale-95 transition-transform;
+  }
+
+  .custom-drag-handle::after {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tiptap-editor .ProseMirror {
+    @apply max-w-3xl;
+  }
+}
+
+.tiptap-editor .ProseMirror .tableWrapper {
+  @apply overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0;
+}
+
+@media (max-width: 640px) {
+  .tiptap-editor .ProseMirror .tableWrapper {
+    width: 100vw;
+    max-width: calc(100vw - 2rem);
   }
 }
