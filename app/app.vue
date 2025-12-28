@@ -215,6 +215,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import DOMPurify from "isomorphic-dompurify";
 import pako from "pako";
 import { useDebounceFn } from "@vueuse/core";
 import { BubbleMenu } from "@tiptap/vue-3/menus";
@@ -249,6 +250,67 @@ import suggestion from "~/extensions/suggestions";
 const content = ref("");
 const isLoading = ref(true);
 
+const MAX_CONTENT_SIZE = 5 * 1024 * 1024;
+
+const isValidUrl = (url: string): boolean => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+const sanitizeHTML = (html: string): string => {
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: [
+      "p",
+      "br",
+      "strong",
+      "em",
+      "u",
+      "s",
+      "code",
+      "pre",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "ul",
+      "ol",
+      "li",
+      "blockquote",
+      "hr",
+      "table",
+      "thead",
+      "tbody",
+      "tr",
+      "th",
+      "td",
+      "a",
+      "img",
+      "span",
+      "div",
+    ],
+    ALLOWED_ATTR: [
+      "href",
+      "src",
+      "alt",
+      "title",
+      "class",
+      "style",
+      "colspan",
+      "rowspan",
+      "data-type",
+      "data-checked",
+    ],
+    ALLOWED_URI_REGEXP:
+      /^(?:(?:(?:f|ht)tps?):\/\/)(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,}))\.?)(?::\d{2,5})?(?:[/?#]\S*)?$/i,
+  });
+};
+
 const lowlight = createLowlight(common);
 
 lowlight.register("javascript", javascript);
@@ -264,7 +326,13 @@ const decodeFromHash = (hash: string): string => {
     const base64 = hash.slice(1);
     const compressed = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
     const decompressed = pako.inflate(compressed, { to: "string" });
-    return decompressed;
+
+    if (decompressed.length > MAX_CONTENT_SIZE) {
+      console.error("Content too large");
+      return "";
+    }
+
+    return sanitizeHTML(decompressed);
   } catch (err) {
     console.error("Failed to decode hash:", err);
     return "";
@@ -308,6 +376,11 @@ const setLink = () => {
     return;
   }
 
+  if (!isValidUrl(url)) {
+    alert("Invalid URL. Only http:// and https:// URLs are allowed.");
+    return;
+  }
+
   editor.value
     .chain()
     .focus()
@@ -327,6 +400,11 @@ const addImage = () => {
   const url = window.prompt("Enter image URL:");
 
   if (url) {
+    if (!isValidUrl(url)) {
+      alert("Invalid URL. Only http:// and https:// URLs are allowed.");
+      return;
+    }
+
     editor.value.chain().focus().setImage({ src: url }).run();
   }
 };
@@ -421,7 +499,7 @@ onMounted(() => {
   } else {
     const saved = localStorage.getItem("textarea-content");
     if (saved) {
-      content.value = saved;
+      content.value = sanitizeHTML(saved);
     } else {
       content.value = `<h1>Welcome to Nuxt Textarea</h1><p>A powerful markdown editor built with Nuxt, Tiptap, and Tailwind CSS.</p><h2>Features</h2><ul><li>🗜️ <strong>Compression</strong> – Your content gets compressed with deflate</li><li>🔗 <strong>URL hash</strong> – Share your notes by copying a URL</li><li>💾 <strong>Auto-save</strong> – Changes are automatically saved</li><li>✨ <strong>Rich formatting</strong> – Bold, italic, headings, and more</li><li>📋 <strong>Tables</strong> – Create and edit tables with drag handles</li><li>💻 <strong>Code highlighting</strong> – Beautiful syntax highlighting</li><li>⌨️ <strong>Slash commands</strong> – Type "/" for quick commands</li><li>😊 <strong>Emoji picker</strong> – Type ":" to insert emojis</li></ul><p>Start editing this document or select all and delete to create something new!</p><h3>Try the slash command</h3><p>Type <code>/</code> to see available commands</p><h3>Try some code</h3><pre><code class="language-javascript">function hello() {
   console.log('Hello, world!');

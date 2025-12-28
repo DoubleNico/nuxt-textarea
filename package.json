@@ -39,6 +39,7 @@
     "@vueuse/core": "^14.1.0",
     "eslint": "^9.0.0",
     "highlight.js": "^11.11.1",
+    "isomorphic-dompurify": "^2.35.0",
     "lowlight": "^3.3.0",
     "nuxt": "^4.2.2",
     "nuxt-tiptap": "^1.3.0",

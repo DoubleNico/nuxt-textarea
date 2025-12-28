@@ -21,9 +21,35 @@ export default defineNuxtConfig({
             "A powerful markdown editor built with Nuxt, Tiptap, and Tailwind CSS. Create, edit, and share beautiful documents with ease.",
         },
         { name: "format-detection", content: "telephone=no" },
+        {
+          "http-equiv": "Content-Security-Policy",
+          content:
+            "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
+        },
       ],
       link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
     },
   },
   ssr: true,
+
+  runtimeConfig: {
+    public: {
+      maxContentSize: 5242880,
+    },
+  },
+
+  nitro: {
+    compressPublicAssets: true,
+    routeRules: {
+      "/**": {
+        headers: {
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "X-XSS-Protection": "1; mode=block",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        },
+      },
+    },
+  },
 });

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "highlight.js/styles/github-dark.css";
 
-/* Tiptap Editor Styles */
 .tiptap-editor {
   @apply min-h-screen bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900 dark:text-white text-black;
 }
@@ -142,13 +141,12 @@
   @apply bg-blue-100 dark:bg-blue-900/50 border-blue-400 dark:border-blue-600;
 }
 
-/* Bubble Menu Styles */
 .bubble-menu {
   @apply flex items-center gap-1 bg-gray-900 text-white rounded-lg shadow-xl border border-gray-700 p-1.5;
 }
 
 .bubble-menu button {
-  @apply px-3 py-2 rounded-md hover:bg-gray-700 transition-all duration-150 text-sm font-medium flex items-center justify-center min-w-[36px];
+  @apply px-3 py-2 rounded-md hover:bg-gray-700 transition-all duration-150 text-sm font-medium flex items-center justify-center min-w-9;
 }
 
 .bubble-menu button svg {
@@ -163,13 +161,12 @@
   @apply bg-gray-700;
 }
 
-/* Slash Command Menu Styles */
 .slash-command-menu {
-  @apply bg-white dark:bg-gray-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-80 overflow-y-auto min-w-[280px];
+  @apply bg-white dark:bg-gray-800 text-black dark:text-white rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-80 overflow-y-auto max-w-80;
 }
 
 .slash-command-item {
-  @apply px-4 py-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-3 transition-colors duration-150;
+  @apply px-4 py-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-3 transition-colors duration-150 w-full;
 }
 
 .slash-command-item svg {
@@ -188,22 +185,19 @@
   @apply bg-blue-100 dark:bg-blue-900/50;
 }
 
-/* Emoji Picker Styles */
 .emoji-picker {
-  @apply bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-2 max-h-64 overflow-y-auto;
+  @apply bg-white dark:bg-gray-800 text-black dark:text-white rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-2 max-h-64 overflow-y-auto;
 }
 
 .emoji-item {
   @apply inline-block px-2 py-1 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded;
 }
 
-/* Placeholder */
 .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   @apply text-gray-400 float-left h-0 pointer-events-none;
 }
 
-/* Task List Styles */
 .tiptap-editor .ProseMirror ul[data-type="taskList"] {
   @apply list-none pl-0;
 }
@@ -224,7 +218,6 @@
   @apply cursor-pointer mt-1;
 }
 
-/* Table handle styles */
 .tiptap-editor .ProseMirror .tableWrapper {
   @apply overflow-x-auto;
 }
@@ -233,7 +226,6 @@
   @apply absolute top-0 right-0 bottom-0 w-1 bg-blue-500 pointer-events-none;
 }
 
-/* Selection and focus styles */
 .tiptap-editor .ProseMirror::selection {
   @apply bg-blue-200 dark:bg-blue-800;
 }
@@ -242,17 +234,14 @@
   @apply bg-blue-200 dark:bg-blue-800;
 }
 
-/* Link styles */
 .tiptap-editor .ProseMirror a {
   @apply text-blue-600 dark:text-blue-400 underline cursor-pointer hover:text-blue-700 dark:hover:text-blue-300 transition-colors;
 }
 
-/* Focus styles for better UX */
 .tiptap-editor .ProseMirror:focus {
   @apply outline-none;
 }
 
-/* Table Controls */
 .table-controls {
   @apply fixed top-4 left-1/2 transform -translate-x-1/2 z-50;
 }
@@ -269,7 +258,6 @@
   @apply opacity-50 cursor-not-allowed;
 }
 
-/* Enhanced Table Styles */
 .tiptap-editor .ProseMirror .tiptap-table {
   @apply border-collapse my-6 shadow-sm;
 }
@@ -289,7 +277,6 @@
   @apply bg-gray-50 dark:bg-gray-800/50;
 }
 
-/* Table resize handle */
 .tiptap-editor .ProseMirror .resize-cursor {
   @apply cursor-col-resize;
 }
