@@ -1,5 +1,7 @@
 # Nuxt Minimal Starter
 
+Project inspired by [textarea](https://github.com/antonmedv/textarea) and built with [Nuxt 4](https://nuxt.com), [Tailwind CSS](https://tailwindcss.com) and [TipTap](https://tiptap.dev/).
+
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
 ## Setup
