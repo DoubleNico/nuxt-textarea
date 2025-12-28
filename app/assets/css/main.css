@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+/* Tiptap Editor Styles */
+.tiptap-editor {
+  @apply min-h-screen bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900 dark:text-white text-black;
+}
+
+.tiptap-editor .ProseMirror {
+  @apply outline-none p-8 max-w-4xl mx-auto min-h-screen;
+}
+
+.tiptap-editor .ProseMirror > * + * {
+  @apply mt-3;
+}
+
+.tiptap-editor .ProseMirror h1 {
+  @apply text-4xl font-bold mt-8 mb-4;
+}
+
+.tiptap-editor .ProseMirror h2 {
+  @apply text-3xl font-bold mt-6 mb-3;
+}
+
+.tiptap-editor .ProseMirror h3 {
+  @apply text-2xl font-bold mt-5 mb-2;
+}
+
+.tiptap-editor .ProseMirror h4 {
+  @apply text-xl font-bold mt-4 mb-2;
+}
+
+.tiptap-editor .ProseMirror h5 {
+  @apply text-lg font-bold mt-3 mb-1;
+}
+
+.tiptap-editor .ProseMirror h6 {
+  @apply text-base font-bold mt-2 mb-1;
+}
+
+.tiptap-editor .ProseMirror p {
+  @apply leading-relaxed;
+}
+
+.tiptap-editor .ProseMirror ul,
+.tiptap-editor .ProseMirror ol {
+  @apply pl-6;
+}
+
+.tiptap-editor .ProseMirror ul {
+  @apply list-disc;
+}
+
+.tiptap-editor .ProseMirror ol {
+  @apply list-decimal;
+}
+
+.tiptap-editor .ProseMirror li {
+  @apply mb-1;
+}
+
+.tiptap-editor .ProseMirror code {
+  @apply bg-gray-100 dark:bg-gray-800 text-pink-600 dark:text-pink-400 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.tiptap-editor .ProseMirror pre {
+  @apply bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto my-4 font-mono text-sm leading-relaxed;
+}
+
+.tiptap-editor .ProseMirror pre code {
+  @apply bg-transparent text-inherit p-0 block;
+}
+
+.tiptap-editor .ProseMirror pre code .hljs-comment,
+.tiptap-editor .ProseMirror pre code .hljs-quote {
+  @apply text-gray-500;
+}
+
+.tiptap-editor .ProseMirror pre code .hljs-keyword,
+.tiptap-editor .ProseMirror pre code .hljs-selector-tag {
+  @apply text-pink-400;
+}
+
+.tiptap-editor .ProseMirror pre code .hljs-string,
+.tiptap-editor .ProseMirror pre code .hljs-attr {
+  @apply text-green-400;
+}
+
+.tiptap-editor .ProseMirror pre code .hljs-number,
+.tiptap-editor .ProseMirror pre code .hljs-literal {
+  @apply text-orange-400;
+}
+
+.tiptap-editor .ProseMirror pre code .hljs-function,
+.tiptap-editor .ProseMirror pre code .hljs-title {
+  @apply text-blue-400;
+}
+
+.tiptap-editor .ProseMirror blockquote {
+  @apply border-l-4 border-gray-300 dark:border-gray-700 pl-4 italic text-gray-700 dark:text-gray-300;
+}
+
+.tiptap-editor .ProseMirror hr {
+  @apply border-gray-300 dark:border-gray-700 my-6;
+}
+
+.tiptap-editor .ProseMirror a {
+  @apply text-blue-600 dark:text-blue-400 underline;
+}
+
+.tiptap-editor .ProseMirror strong {
+  @apply font-bold;
+}
+
+.tiptap-editor .ProseMirror em {
+  @apply italic;
+}
+
+.tiptap-editor .ProseMirror u {
+  @apply underline;
+}
+
+.tiptap-editor .ProseMirror s {
+  @apply line-through;
+}
+
+.tiptap-editor .ProseMirror table {
+  @apply border-collapse w-full my-4;
+}
+
+.tiptap-editor .ProseMirror table td,
+.tiptap-editor .ProseMirror table th {
+  @apply border-2 border-gray-300 dark:border-gray-600 px-4 py-3 text-left relative;
+  min-width: 100px;
+}
+
+.tiptap-editor .ProseMirror table th {
+  @apply bg-gray-100 dark:bg-gray-800 font-bold;
+}
+
+.tiptap-editor .ProseMirror .selectedCell {
+  @apply bg-blue-100 dark:bg-blue-900/50 border-blue-400 dark:border-blue-600;
+}
+
+/* Bubble Menu Styles */
+.bubble-menu {
+  @apply flex items-center gap-1 bg-gray-900 text-white rounded-lg shadow-xl border border-gray-700 p-1.5;
+}
+
+.bubble-menu button {
+  @apply px-3 py-2 rounded-md hover:bg-gray-700 transition-all duration-150 text-sm font-medium flex items-center justify-center min-w-[36px];
+}
+
+.bubble-menu button svg {
+  @apply w-5 h-5;
+}
+
+.bubble-menu button.is-active {
+  @apply bg-blue-600 text-white;
+}
+
+.bubble-menu button:hover:not(.is-active) {
+  @apply bg-gray-700;
+}
+
+/* Slash Command Menu Styles */
+.slash-command-menu {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-80 overflow-y-auto min-w-[280px];
+}
+
+.slash-command-item {
+  @apply px-4 py-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-3 transition-colors duration-150;
+}
+
+.slash-command-item svg {
+  @apply w-5 h-5 text-gray-600 dark:text-gray-400;
+}
+
+.slash-command-item.is-selected {
+  @apply bg-blue-50 dark:bg-blue-900/30;
+}
+
+.slash-command-item.is-selected svg {
+  @apply text-blue-600 dark:text-blue-400;
+}
+
+.slash-command-item:active {
+  @apply bg-blue-100 dark:bg-blue-900/50;
+}
+
+/* Emoji Picker Styles */
+.emoji-picker {
+  @apply bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-2 max-h-64 overflow-y-auto;
+}
+
+.emoji-item {
+  @apply inline-block px-2 py-1 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 rounded;
+}
+
+/* Placeholder */
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-gray-400 float-left h-0 pointer-events-none;
+}
+
+/* Task List Styles */
+.tiptap-editor .ProseMirror ul[data-type="taskList"] {
+  @apply list-none pl-0;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li {
+  @apply flex items-start gap-2;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li > label {
+  @apply flex items-center;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li > div {
+  @apply flex-1;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] input[type="checkbox"] {
+  @apply cursor-pointer mt-1;
+}
+
+/* Table handle styles */
+.tiptap-editor .ProseMirror .tableWrapper {
+  @apply overflow-x-auto;
+}
+
+.tiptap-editor .ProseMirror .column-resize-handle {
+  @apply absolute top-0 right-0 bottom-0 w-1 bg-blue-500 pointer-events-none;
+}
+
+/* Selection and focus styles */
+.tiptap-editor .ProseMirror::selection {
+  @apply bg-blue-200 dark:bg-blue-800;
+}
+
+.tiptap-editor .ProseMirror ::-moz-selection {
+  @apply bg-blue-200 dark:bg-blue-800;
+}
+
+/* Link styles */
+.tiptap-editor .ProseMirror a {
+  @apply text-blue-600 dark:text-blue-400 underline cursor-pointer hover:text-blue-700 dark:hover:text-blue-300 transition-colors;
+}
+
+/* Focus styles for better UX */
+.tiptap-editor .ProseMirror:focus {
+  @apply outline-none;
+}
+
+/* Table Controls */
+.table-controls {
+  @apply fixed top-4 left-1/2 transform -translate-x-1/2 z-50;
+}
+
+.table-control-btn {
+  @apply px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-sm font-medium flex items-center justify-center min-w-[36px];
+}
+
+.table-control-btn svg {
+  @apply w-5 h-5;
+}
+
+.table-control-btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Enhanced Table Styles */
+.tiptap-editor .ProseMirror .tiptap-table {
+  @apply border-collapse my-6 shadow-sm;
+}
+
+.tiptap-editor .ProseMirror .tiptap-table-cell,
+.tiptap-editor .ProseMirror .tiptap-table-header {
+  @apply border-2 border-gray-300 dark:border-gray-600 px-4 py-3 text-left relative;
+  min-width: 100px;
+}
+
+.tiptap-editor .ProseMirror .tiptap-table-header {
+  @apply bg-gray-100 dark:bg-gray-800 font-bold;
+}
+
+.tiptap-editor .ProseMirror .tiptap-table-cell:hover,
+.tiptap-editor .ProseMirror .tiptap-table-header:hover {
+  @apply bg-gray-50 dark:bg-gray-800/50;
+}
+
+/* Table resize handle */
+.tiptap-editor .ProseMirror .resize-cursor {
+  @apply cursor-col-resize;
+}
+
+::selection {
+  background-color: #91d51c50;
+}
+
+.tiptap-editor .ProseMirror-noderangeselection {
+  *::selection {
+    background: #1aecff50;
+  }
+
+  * {
+    caret-color: #9e159150;
+  }
+}
+
+.tiptap-editor .ProseMirror-selectednode,
+.tiptap-editor .ProseMirror-selectednoderange {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    content: "";
+    top: -0.25rem;
+    left: -0.25rem;
+    right: -0.25rem;
+    bottom: -0.25rem;
+    background-color: #19ba5150;
+    border-radius: 0.2rem;
+  }
+}
+
+.custom-drag-handle {
+  &::after {
+    @apply bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1.25rem;
+    content: "⠿";
+    font-weight: 700;
+    cursor: grab;
+    border-radius: 0.25rem;
+  }
+}
